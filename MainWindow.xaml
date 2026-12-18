@@ -1,0 +1,149 @@
+<Window x:Class="Astra.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:Astra"
+    Title="ASTRA • Ses Radarı" Width="1000" Height="702" Background="#0A1320" FontFamily="Segoe UI" FontSize="14"
+    Foreground="#F1F5FC" WindowStyle="None" ResizeMode="CanMinimize" Icon="Astra.ico" 
+    WindowStartupLocation="CenterScreen" TextOptions.TextFormattingMode="Display" UseLayoutRounding="True">
+ <Viewbox Stretch="Uniform">
+ <Border x:Name="Surface" Width="1000" Height="702" Background="#0A1320" BorderBrush="#304356" BorderThickness="1">
+ <Grid>
+    <Grid.RowDefinitions>
+        <RowDefinition Height="79"/>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="64"/>
+    </Grid.RowDefinitions>
+    <Border Background="#0D1927" BorderBrush="#223245" BorderThickness="0,0,0,1" MouseLeftButtonDown="MoveWindow">
+        <Grid Margin="28,0,18,0">
+            <StackPanel Orientation="Horizontal">
+                <Border Background="#142839" CornerRadius="12" Height="48" Width="48">
+                    <Viewbox Width="38" Height="38">
+                        <Canvas Width="46" Height="46">
+                            <Path Stroke="{StaticResource Mint}" StrokeThickness="3.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                Data="M11 7 A20 20 0 0 0 11 39 M15 15 A11 11 0 0 0 15 31"/>
+                            <Path Stroke="{StaticResource Amber}" StrokeThickness="3.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                Data="M35 7 A20 20 0 0 1 35 39 M31 15 A11 11 0 0 1 31 31"/>
+                            <Ellipse Canvas.Left="19" Canvas.Top="19" Width="8" Height="8" Fill="White"/>
+                        </Canvas>
+                    </Viewbox>
+                </Border>
+                <TextBlock Margin="12,-2,0,0" FontSize="26" FontWeight="Bold">ASTRA</TextBlock>
+                <Border Width="1" Height="24" Background="#395164" Margin="18,0"/>
+                <TextBlock Foreground="#AEC1D5" FontSize="16">Ses Radarı</TextBlock>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Style="{StaticResource Quiet}" Click="ShowHelp" Margin="0,0,18,0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock FontFamily="Segoe Fluent Icons" FontSize="16" Foreground="{StaticResource Dim}" Text="&#xE897;"/>
+                        <TextBlock Margin="8,0,0,0" Foreground="{StaticResource Dim}">Kılavuz</TextBlock>
+                    </StackPanel>
+                </Button>
+                <Button Style="{StaticResource Quiet}" Width="44" Click="Minimize" ToolTip="Simge durumuna küçült"
+                    FontFamily="Segoe Fluent Icons" Content="&#xE921;" AutomationProperties.Name="Küçült"/>
+                <Button Style="{StaticResource Quiet}" Width="44" Click="Exit" ToolTip="ASTRA'yı kapat" 
+                    FontFamily="Segoe Fluent Icons" Content="&#xE8BB;" AutomationProperties.Name="Kapat"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+    <Grid Grid.Row="1" Margin="28,23,28,0">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="521"/><ColumnDefinition Width="21"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <Grid>
+            <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="18"/><RowDefinition Height="54"/></Grid.RowDefinitions>
+            <Border BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="16">
+                <Border.Background>
+                    <RadialGradientBrush RadiusX="0.68" RadiusY="0.68">
+                        <GradientStop Color="#142B3B" Offset="0"/><GradientStop Color="#0E1B2A" Offset="1"/>
+                    </RadialGradientBrush>
+                </Border.Background>
+                <Grid>
+                    <Grid.RowDefinitions><RowDefinition Height="82"/><RowDefinition Height="*"/><RowDefinition Height="81"/></Grid.RowDefinitions>
+                    <StackPanel Margin="22,0,22,0" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse Name="Light" Height="9" Width="9" Fill="{StaticResource Mint}" Margin="0,3,10,0"/>
+                            <TextBlock Name="Status" FontSize="19" FontWeight="SemiBold" Text="Hazırlanıyor"/>
+                        </StackPanel>
+                        <TextBlock Name="Detail" Margin="0,5,0,0" Style="{StaticResource Muted}" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                    <local:RadarView Grid.Row="1" x:Name="Preview" IsHitTestVisible="False" />
+                    <Grid Grid.Row="2" Margin="24,0,24,0">
+                        <Grid.RowDefinitions><RowDefinition Height="38"/><RowDefinition/></Grid.RowDefinitions>
+                        <TextBlock x:Name="Caption" Style="{StaticResource Muted}" HorizontalAlignment="Center" Text="Gösterge önizlemesi"/>
+                        <local:Meter Grid.Row="1" x:Name="Levels" Margin="0,0,0,14"/>
+                    </Grid>
+                </Grid>
+            </Border>
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <Button Height="54" Click="TestOverlay" ToolTip="Paneli kısa süreliğine küçültür. Hoparlöre ses göndermez.">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Data="M2 1 L13 8 2 15 Z" Stroke="#F0F5FC" StrokeThickness="1.65" StrokeLineJoin="Round" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                        <TextBlock FontWeight="SemiBold" FontSize="15">Sessiz dene</TextBlock>
+                    </StackPanel>
+                </Button>
+                <Button Grid.Column="2" Height="54" Background="{StaticResource Mint}" BorderBrush="#70EDE1" Click="Minimize" 
+                    ToolTip="Paneli küçültür. ASTRA arka planda çalışmaya devam eder.">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Foreground="#0C242A" FontSize="15" FontWeight="Bold" Text="Paneli küçült"/>
+                        <Path Stroke="#0C242A" Data="M0 5 L7 12 14 5 M7 0 L7 12" StrokeThickness="1.7" StrokeLineJoin="Round" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Grid>
+        <Border Grid.Column="2" Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="16" Padding="23,11,23,1">
+            <StackPanel>
+                <Grid Height="34">
+                    <TextBlock FontSize="19" FontWeight="SemiBold">Gösterge ayarları</TextBlock>
+                    <Button HorizontalAlignment="Right" Style="{StaticResource Quiet}" FontSize="13" Click="Reset" Height="34" Margin="0,0,-10,0"
+                        ToolTip="Başlangıç ayarlarına dön" Content="Sıfırla"/>
+                </Grid>
+                <TextBlock FontWeight="SemiBold" Margin="0,9,0,6">Ses kaynağı</TextBlock>
+                <ComboBox x:Name="Sources" SelectionChanged="Changed" AutomationProperties.Name="Ses kaynağı"/>
+                <TextBlock FontWeight="SemiBold" Margin="0,11,0,6">Ekrandaki konum</TextBlock>
+                <ComboBox x:Name="Positions" SelectionChanged="Changed" AutomationProperties.Name="Gösterge konumu"/>
+                <Border Height="1" Background="{StaticResource Line}" Margin="0,11,0,9"/>
+                <Grid><TextBlock>Hassasiyet</TextBlock>
+                    <TextBlock x:Name="SenseValue" Foreground="{StaticResource Mint}" FontWeight="SemiBold" HorizontalAlignment="Right"/></Grid>
+                <Slider Name="Sensitivity" Minimum="0" Maximum="100" TickFrequency="1" ValueChanged="Changed" Margin="0,2,0,6"
+                    ToolTip="Yükselttikçe daha zayıf sesleri ve küçük kanal farklarını gösterir." AutomationProperties.Name="Hassasiyet"/>
+                <Grid><TextBlock>İşaret boyutu</TextBlock>
+                    <TextBlock x:Name="SizeValue" Foreground="{StaticResource Mint}" FontWeight="SemiBold" HorizontalAlignment="Right"/></Grid>
+                <Slider Name="MarkerSize" Minimum="65" Maximum="150" TickFrequency="5" SmallChange="5" ValueChanged="Changed" Margin="0,2,0,6" AutomationProperties.Name="İşaret boyutu"/>
+                <Grid><TextBlock>Ekranda kalma süresi</TextBlock>
+                    <TextBlock x:Name="TimeValue" Foreground="{StaticResource Mint}" FontWeight="SemiBold" HorizontalAlignment="Right"/></Grid>
+                <Slider Name="Hold" Minimum="200" Maximum="1400" TickFrequency="50" LargeChange="100" SmallChange="50" ValueChanged="Changed" Margin="0,2,0,0"
+                    AutomationProperties.Name="Ekranda kalma süresi"/>
+                <Border Height="1" Background="{StaticResource Line}" Margin="0,7,0,7"/>
+                <CheckBox Name="Enabled" Content="Oyun üstü gösterge" Click="Changed"/>
+                <CheckBox Name="Types" Content="Adım ve atış tahminleri" Click="Changed" ToolTip="Tahminler soru işareti ile belirtilir."/>
+                <CheckBox Name="OnlyTypes" Content="Yalnızca adım ve atış tahminlerini göster" Click="Changed"
+                     ToolTip="Genel ses işaretlerini gizler. Tanınmayan sesler görünmez."/>
+                <CheckBox Name="Middle" Content="Tek ibre  ·  Sol, orta ve sağ" Click="Changed" ToolTip="Ortadaki beyaz bölüm ±15° aralığıdır. Kapatırsan bağımsız sol ve sağ işaretleri görünür."/>
+            </StackPanel>
+        </Border>
+    </Grid>
+    <Grid Grid.Row="2" Margin="30,0">
+        <StackPanel Orientation="Horizontal">
+            <TextBlock x:Name="HotHide" FontWeight="SemiBold" FontSize="13" Text="Ctrl + Alt + F8"/>
+            <TextBlock Margin="9,0,22,0" Style="{StaticResource Muted}" Text="Göster / gizle"/>
+            <TextBlock x:Name="HotPanel" FontWeight="SemiBold" FontSize="13" Text="Ctrl + Alt + F9"/>
+            <TextBlock Margin="9,0,0,0" Style="{StaticResource Muted}" Text="Paneli aç"/>
+        </StackPanel>
+        <TextBlock Name="Footer" HorizontalAlignment="Right" Style="{StaticResource Muted}" Text="Ses kaydedilmez  ·  Mikrofon kullanılmaz"/>
+    </Grid>
+    <Grid x:Name="HelpPanel" Background="#BA040B12" Grid.RowSpan="3" Visibility="Collapsed">
+        <Border Width="630" VerticalAlignment="Center" Background="#122232" CornerRadius="16" BorderBrush="#375063" BorderThickness="1" Padding="28">
+            <StackPanel>
+                <TextBlock FontSize="23" FontWeight="SemiBold" Margin="0,0,0,16">ASTRA nasıl kullanılır?</TextBlock>
+                <TextBlock TextWrapping="Wrap" LineHeight="22">Otomatik mod önce PUBG’yi, sonra CS2’yi arar. Paneli küçült ve kenarlıksız pencerede oyna. PUBG’de HRTF açık olsun. Ses alamazsan kulaklık çıkışını seç. Bu seçim diğer uygulama seslerini içerir ve PUBG filtresini kapatır.</TextBlock>
+                <TextBlock FontWeight="SemiBold" Foreground="{StaticResource Mint}" Margin="0,17,0,5">Turkuaz sol, turuncu sağ</TextBlock>
+                <TextBlock TextWrapping="Wrap" LineHeight="22">Ok yukarıya yaklaştıkça ses merkeze yaklaşır. 0° merkez, 90° tam yandır. Yaklaşık açı hem ön hem arka için geçerlidir. Örneğin SOL ≈25° sol önde veya sol arkada olabilir. Windows mono sesi kapalı olmalı.</TextBlock>
+                <TextBlock FontWeight="SemiBold" Foreground="{StaticResource Mint}" Margin="0,17,0,5">Adım? ve Atış? işaretleri</TextBlock>
+                <TextBlock TextWrapping="Wrap" LineHeight="22">Kendi sesin, araçlar ve takım arkadaşların da işaret oluşturabilir. Mermi geçişi ile atış sesi farklı yönlerden gelebilir. Genel ses işaretlerini azaltmak için hassasiyeti düşür veya yalnızca tahminleri göster.</TextBlock>
+                <TextBlock TextWrapping="Wrap" LineHeight="22" Foreground="#FFCC92" Margin="0,18,0,20">ASTRA yalnız Windows sesini işler. PUBG ve CS2 için resmî onayı yoktur. Çevrim içi kullanım öncesi oyun kurallarını kontrol et.</TextBlock>
+                <Button Click="CloseHelp" HorizontalAlignment="Right" MinWidth="110" Content="Kapat"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+ </Grid>
+ </Border>
+ </Viewbox>
+</Window>
